@@ -56,7 +56,7 @@ Everything is in [`index.html`](index.html), in one `<script>` at the bottom. Th
   `postsFromZip()` reads the zip's list of names, keeps the entries that match, and extracts only those. Other entries are never decompressed.
 - **A check that it really is a posts file.** Each file must begin with `window.YTD.tweets.partN = [`. Anything else is refused before any upload.
 - **The upload.** `send()` is the only function that talks to the server, and it is called three times, for the three requests in the table above.
-- **Reading your handle.** `ownerOf()` works out whose posts they are so the page can greet you by name. It runs on your device, and its result is only shown to you.
+- **Reading your handle.** `ownerOf()` works out whose posts they are so the page can greet you by name. It runs on your device, and its result is only shown to you. When the upload finishes, the page offers a link to the status page with your handle in its address; your handle goes to the site only if you follow that link.
 
 The zip is opened with [zip.js](https://github.com/gildas-lormeau/zip.js) (`zip.min.js`, version 2.7.57, unmodified, BSD 3-Clause: see `LICENSE-zip.js`). It reads the zip's index and then only the entries asked for, which is why a multi-gigabyte archive opens in seconds.
 
