@@ -23,6 +23,7 @@ a{color:inherit}
 h1{font:900 clamp(46px,10vw,112px)/.84 var(--disp);font-stretch:62%;text-transform:uppercase;margin:0}
 h1 em{font-style:normal;color:var(--acid)}
 .lede{font:500 clamp(16px,2vw,20px)/1.4 var(--disp);color:#d8d1c3;margin:16px 0 0;max-width:36em}
+.lede .how{color:var(--acid);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .drop{display:block;margin-top:26px;border:3px dashed #5a544b;border-radius:18px;padding:38px 22px;text-align:center;cursor:pointer;transition:border-color .12s,background .12s}
 .drop:hover,.drop:focus-within,.drop.over{border-color:var(--acid);background:#161412}
 .drop b{display:block;font:900 clamp(28px,5vw,44px)/.95 var(--disp);font-stretch:66%;text-transform:uppercase}
@@ -52,7 +53,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
 <div class="wrap">
   <div class="bar"><a href="/">← Wrapped ’26</a><a href="/status">The line →</a></div>
   <h1>Bring your own <em>archive</em></h1>
-  <p class="lede">Skip the line. Give us the posts file from your X archive and we'll build your Wrapped from it. Only that one file leaves your device.</p>
+  <p class="lede">Skip the line. Give us the posts file from your X archive and we'll build your Wrapped from it. Only the tweets files leave your device. <a class="how" href="https://github.com/Tim-Ferguson/x-wrapped-archive-upload" target="_blank" rel="noopener">See how we only upload what we need →</a></p>
 
   <label class="drop" id="drop">
     <input type="file" id="file" accept=".zip,.js,application/zip,text/javascript" multiple>
@@ -195,7 +196,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
       await send(`${API}done?id=${id}&parts=${numbered.length}${tk}`, null, () => {});
       drop.classList.remove('busy');
       show('ok', `Got it${who ? `, @${esc(who)}` : ''}`,
-        `${sub}We'll check the posts are yours and build your Wrapped. ${who ? `It will be at <a href="/${esc(who)}">x-wrapped.timo.gg/${esc(who)}</a> once it's live. Check back in 3 to 4 hours.` : 'It will be at your handle on this site once it’s live. Check back in 3 to 4 hours.'}`);
+        `${sub}We'll check the posts are yours and build your Wrapped. ${who ? `It will be at <a href="/${esc(who)}">x-wrapped.timo.gg/${esc(who)}</a> once it's live. Check back in 3 to 4 hours, or <a href="/status?u=${esc(who)}">see how it's going</a>.` : 'It will be at your handle on this site once it’s live. Check back in 3 to 4 hours.'}`);
     } catch (e) { fail(e && e.message ? e.message : 'Something went wrong.'); }
     input.value = '';
   }
