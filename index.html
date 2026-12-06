@@ -68,7 +68,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
       <ul>
         <li>Your browser opens the zip on your device and takes out <code>data/tweets.js</code>, your posts. That file is all that's uploaded.</li>
         <li>DMs, likes, contacts, email, phone, photos and videos are never opened and never leave your device.</li>
-        <li>Before anything goes live we check the posts really are that account's.</li>
+        <li>Before anything goes live, the upload is checked.</li>
       </ul>
     </div>
     <div class="box">
@@ -77,6 +77,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
         <li>On X: Settings → Your account → Download an archive of your data.</li>
         <li>X emails you when it's ready. That can take a day or more.</li>
         <li>Download the .zip and drop it here, as it is.</li>
+        <li>Uploading files by hand instead? If <code>data/</code> also has <code>tweets-part1.js</code>, <code>tweets-part2.js</code> and so on, select those together with <code>tweets.js</code>. Without them part of your year is missing.</li>
       </ol>
     </div>
     <div class="box">
@@ -84,6 +85,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
       <ul>
         <li>The archive has no view counts, so those tiles stay empty.</li>
         <li>It covers up to the day X made it.</li>
+        <li>Your Wrapped isn't instant. Check back in 3 to 4 hours.</li>
         <li>Protected account? Uploading your archive is how you get a Wrapped: we can't read your posts any other way.</li>
       </ul>
     </div>
@@ -133,7 +135,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
         const hit = STATUS.exec(m.expanded_url || '');
         if (hit && hit[2] === t.id_str && at > at0) { handle = hit[1]; at0 = at; }
       }
-      if (t.in_reply_to_status_id_str && ids.has(t.in_reply_to_status_id_str) && t.in_reply_to_screen_name && at > at0) { handle = t.in_reply_to_screen_name; at0 = at; }
+      if (t.in_reply_to_status_id_str && ids.has(t.in_reply_to_status_id_str) && /^\w{1,15}$/.test(t.in_reply_to_screen_name || '') && at > at0) { handle = t.in_reply_to_screen_name; at0 = at; }
     }
     return handle;
   }
@@ -166,7 +168,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
       if (numbered.reduce((s, p) => s + p.blob.size, 0) <= PARSE_UP_TO) {
         try {
           const all = [];
-          for (const p of numbered) { const t = await p.blob.text(); all.push(...JSON.parse(t.slice(t.indexOf('[')).trim().replace(/;\s*$/, '')).map((r) => r.tweet || r)); }
+          for (const p of numbered) { const t = await p.blob.text(); for (const r of JSON.parse(t.slice(t.indexOf('[')).trim().replace(/;\s*$/, ''))) all.push(r.tweet || r); }
           who = ownerOf(all); count = all.length;
           const y = new Date().getFullYear(); thisYear = all.filter((t) => new Date(t.created_at).getFullYear() === y).length;
         } catch (e) { throw new Error('The posts file is damaged and can’t be read.'); }
@@ -193,7 +195,7 @@ code{font:600 .92em var(--mono);background:#2a2622;border-radius:5px;padding:1px
       await send(`${API}done?id=${id}&parts=${numbered.length}${tk}`, null, () => {});
       drop.classList.remove('busy');
       show('ok', `Got it${who ? `, @${esc(who)}` : ''}`,
-        `${sub}We'll check the posts are yours and build your Wrapped. ${who ? `It will be at <a href="/${esc(who)}">x-wrapped.timo.gg/${esc(who)}</a> once it's live, usually within the hour.` : 'It will be at your handle on this site once it’s live, usually within the hour.'}`);
+        `${sub}We'll check the posts are yours and build your Wrapped. ${who ? `It will be at <a href="/${esc(who)}">x-wrapped.timo.gg/${esc(who)}</a> once it's live. Check back in 3 to 4 hours.` : 'It will be at your handle on this site once it’s live. Check back in 3 to 4 hours.'}`);
     } catch (e) { fail(e && e.message ? e.message : 'Something went wrong.'); }
     input.value = '';
   }
